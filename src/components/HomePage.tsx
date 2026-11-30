@@ -57,7 +57,7 @@ export default function HomePage({
     const matchesCategory = selectedCategory ? article.category === selectedCategory : true;
     return matchesSearch && matchesCategory;
   });
-  const visibleArticles = isLibraryExpanded ? filteredArticles : filteredArticles.slice(0, 9);
+  const visibleArticles = isLibraryExpanded ? filteredArticles : filteredArticles.slice(0, 8);
 
   const librarySection = (
     <div id="library-section" className="px-4 sm:px-6 lg:px-10 xl:px-12 space-y-6">
@@ -112,12 +112,12 @@ export default function HomePage({
             </AnimatePresence>
           </div>
 
-          {filteredArticles.length > 9 && (
+          {filteredArticles.length > 8 && (
             <div className="flex justify-center pt-2">
               <button
                 type="button"
                 onClick={onToggleLibrary}
-                className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-[#a03818] transition-colors hover:bg-[#f6f1e7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c1502e] dark:text-[#f1a184] dark:hover:bg-[#211d18]"
+                className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white bg-[#a03818] transition-colors hover:bg-[#8a2f12] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c1502e] dark:bg-[#f1a184] dark:text-[#1a1a1a] dark:hover:bg-[#e89070]"
               >
                 {isLibraryExpanded ? 'Show less' : 'View more'}
                 {isLibraryExpanded ? (
@@ -166,7 +166,7 @@ export default function HomePage({
             </h2>
           </div>
           <p className="font-platform-sans max-w-md text-sm leading-relaxed text-[#716659] dark:text-[#c7bbaa] lg:col-span-5 lg:ml-auto">
-            A student-led editorial team making room for thoughtful work, new questions, and voices from around the world.
+            
           </p>
         </div>
 

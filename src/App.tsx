@@ -12,6 +12,9 @@ import AcademicDashboard from './components/AcademicDashboard';
 import ReadingStreakTracker from './components/ReadingStreakTracker';
 import AcademicReader from './components/AcademicReader';
 import HomePage from './components/HomePage';
+import ExplorePage from './components/ExplorePage';
+import AboutPage from './components/AboutPage';
+import CommunityPage from './components/CommunityPage';
 import GuidedWritingPage from './components/GuidedWritingPage';
 import ThemeToggle from './components/ThemeToggle';
 import Loader from './components/Loader';
@@ -52,6 +55,7 @@ export default function App() {
   const [openGuidedWritingAfterAuth, setOpenGuidedWritingAfterAuth] = useState(false);
   
   // App States
+  const [pageView, setPageView] = useState<'home' | 'explore' | 'about' | 'community'>('home');
   const [articles, setArticles] = useState<Article[]>([]);
   const [selectedArticleId, setSelectedArticleId] = useState<string | null>(null);
   const [isWriting, setIsWriting] = useState(false);
@@ -138,6 +142,62 @@ export default function App() {
       loadArticles();
     });
   };
+
+  const navigateTo = (view: 'home' | 'explore' | 'about' | 'community', category?: string) => {
+    setPageView(view);
+    setSelectedArticleId(null);
+    setIsWriting(false);
+    setIsGuidedWriting(false);
+    setIsAdminPortal(false);
+    setIsDashboard(false);
+    setEditingArticle(null);
+    setIsMenuOpen(false);
+    if (category !== undefined) {
+      setSelectedCategory(category);
+    }
+    if (view === 'home') {
+      window.history.pushState(null, '', window.location.pathname);
+    } else {
+      window.history.pushState(null, '', `#${view}`);
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  };
+
+  useEffect(() => {
+    const handleHashSync = () => {
+      const rawHash = window.location.hash.replace('#', '').toLowerCase();
+      if (rawHash === 'explore') {
+        setPageView('explore');
+        setSelectedArticleId(null);
+        setIsWriting(false);
+        setIsGuidedWriting(false);
+        setIsAdminPortal(false);
+        setIsDashboard(false);
+      } else if (rawHash === 'about') {
+        setPageView('about');
+        setSelectedArticleId(null);
+        setIsWriting(false);
+        setIsGuidedWriting(false);
+        setIsAdminPortal(false);
+        setIsDashboard(false);
+      } else if (rawHash === 'community') {
+        setPageView('community');
+        setSelectedArticleId(null);
+        setIsWriting(false);
+        setIsGuidedWriting(false);
+        setIsAdminPortal(false);
+        setIsDashboard(false);
+      } else if (!rawHash || rawHash === 'home') {
+        setPageView('home');
+      }
+    };
+
+    handleHashSync();
+    window.addEventListener('hashchange', handleHashSync);
+    return () => window.removeEventListener('hashchange', handleHashSync);
+  }, []);
 
   useEffect(() => {
     if (selectedArticleId) {
@@ -439,11 +499,13 @@ Begin with a clear research question that addresses an impactful issue in your l
     if (category !== undefined) {
       setSelectedCategory(category);
     }
+    setPageView('home');
     setSelectedArticleId(null);
     setIsWriting(false);
     setIsGuidedWriting(false);
     setIsAdminPortal(false);
     setIsDashboard(false);
+    window.history.pushState(null, '', window.location.pathname);
 
     setTimeout(() => {
       const el = document.getElementById('library-section');
@@ -452,7 +514,7 @@ Begin with a clear research question that addresses an impactful issue in your l
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-    }, 60);
+    }, 80);
   };
 
   // Markdown renderer for student paper body (keeps it super elegant)
@@ -532,7 +594,7 @@ Begin with a clear research question that addresses an impactful issue in your l
           
           {/* Logo Branding */}
           <div 
-            onClick={() => scrollToLibrary()}
+            onClick={() => navigateTo('home')}
             className="flex items-center gap-2.5 cursor-pointer group shrink-0 rounded-full pr-3 transition-colors hover:bg-white/[0.04]"
           >
             <img 
@@ -542,84 +604,131 @@ Begin with a clear research question that addresses an impactful issue in your l
               referrerPolicy="no-referrer"
             />
             <div className="flex flex-col">
-              <span className="font-display font-bold text-xl sm:text-2xl italic tracking-tighter text-[#fcdcb6] group-hover:text-amber-200 transition-colors drop-shadow-xs">impactED</span>
-              <span className="text-[8.5px] sm:text-[9px] uppercase tracking-[0.2em] text-[#fcdcb6]/80 font-bold leading-none hidden sm:inline">Student Publishing</span>
+              <span className="font-platform-serif font-bold text-xl sm:text-2xl italic tracking-tight text-[#fcdcb6] group-hover:text-amber-200 transition-colors drop-shadow-xs">impactED</span>
+              <span className="text-[8.5px] sm:text-[9px] uppercase tracking-[0.2em] text-[#fcdcb6]/80 font-platform-sans font-bold leading-none hidden sm:inline">Student Publishing</span>
             </div>
           </div>
 
           {/* Navigation Controls - Desktop Version */}
-          <div className="hidden md:flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <div className="hidden md:flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             
+            {/* Primary Page Navigation Links */}
+            <nav className="flex items-center gap-1 bg-black/25 px-1.5 py-1 rounded-full border border-[#fcdcb6]/15 mr-1">
+              <button
+                onClick={() => navigateTo('home')}
+                className={`px-3 py-1.5 text-[10.5px] sm:text-[11px] font-platform-sans uppercase tracking-[0.14em] font-semibold rounded-full transition-all cursor-pointer ${
+                  pageView === 'home' && !selectedArticleId && !isWriting && !isGuidedWriting && !isAdminPortal && !isDashboard
+                    ? 'text-[#3d2517] bg-[#fcdcb6] font-bold shadow-xs'
+                    : 'text-stone-200 hover:text-[#fcdcb6] hover:bg-white/[0.08]'
+                }`}
+              >
+                Home
+              </button>
+              <button
+                onClick={() => navigateTo('explore')}
+                className={`px-3 py-1.5 text-[10.5px] sm:text-[11px] font-platform-sans uppercase tracking-[0.14em] font-semibold rounded-full transition-all cursor-pointer ${
+                  pageView === 'explore' && !selectedArticleId && !isWriting && !isGuidedWriting && !isAdminPortal && !isDashboard
+                    ? 'text-[#3d2517] bg-[#fcdcb6] font-bold shadow-xs'
+                    : 'text-stone-200 hover:text-[#fcdcb6] hover:bg-white/[0.08]'
+                }`}
+              >
+                Explore
+              </button>
+              <button
+                onClick={() => navigateTo('about')}
+                className={`px-3 py-1.5 text-[10.5px] sm:text-[11px] font-platform-sans uppercase tracking-[0.14em] font-semibold rounded-full transition-all cursor-pointer ${
+                  pageView === 'about' && !selectedArticleId && !isWriting && !isGuidedWriting && !isAdminPortal && !isDashboard
+                    ? 'text-[#3d2517] bg-[#fcdcb6] font-bold shadow-xs'
+                    : 'text-stone-200 hover:text-[#fcdcb6] hover:bg-white/[0.08]'
+                }`}
+              >
+                About
+              </button>
+              <button
+                onClick={() => navigateTo('community')}
+                className={`px-3 py-1.5 text-[10.5px] sm:text-[11px] font-platform-sans uppercase tracking-[0.14em] font-semibold rounded-full transition-all cursor-pointer ${
+                  pageView === 'community' && !selectedArticleId && !isWriting && !isGuidedWriting && !isAdminPortal && !isDashboard
+                    ? 'text-[#3d2517] bg-[#fcdcb6] font-bold shadow-xs'
+                    : 'text-stone-200 hover:text-[#fcdcb6] hover:bg-white/[0.08]'
+                }`}
+              >
+                Community
+              </button>
+            </nav>
+
             <ReadingStreakTracker 
               currentUser={currentUser}
               selectedArticleId={selectedArticleId}
               finishReadingTrigger={finishReadingTrigger}
-              onExploreLibrary={() => scrollToLibrary()}
+              onExploreLibrary={() => navigateTo('explore')}
             />
 
-            {/* Global Theme Toggle (Paper Theme vs Night-time Reading) */}
+            {/* Global Theme Toggle */}
             <ThemeToggle variant="pill" />
-
-            <button
-              onClick={() => scrollToLibrary()}
-              className="px-4 py-2 text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.14em] font-bold text-stone-200 hover:text-[#fcdcb6] hover:bg-white/[0.08] rounded-full transition-all cursor-pointer"
-            >
-              Library
-            </button>
 
             {/* Student Dashboard Action */}
             {currentUser && currentUser.role === 'student' && (
               <button
                 onClick={() => { setIsDashboard(true); setIsWriting(false); setIsGuidedWriting(false); setSelectedArticleId(null); setIsAdminPortal(false); }}
-                className={`px-4 py-2 text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.12em] font-semibold rounded-full transition-all ${
-                  isDashboard ? 'text-[#fcdcb6] bg-white/[0.08] font-bold' : 'text-stone-300 hover:text-[#fcdcb6] hover:bg-white/[0.08]'
+                className={`px-3 py-1.5 text-[10.5px] sm:text-[11px] font-platform-sans uppercase tracking-[0.12em] font-semibold rounded-full transition-all cursor-pointer ${
+                  isDashboard ? 'text-[#fcdcb6] bg-white/[0.12] font-bold' : 'text-stone-300 hover:text-[#fcdcb6] hover:bg-white/[0.08]'
                 }`}
               >
-                <span>Academic </span>Dashboard
+                <span>Dashboard</span>
               </button>
             )}
 
-            {/* Writer Action */}
-            {currentUser && currentUser.role === 'student' && (
-              <button
-                onClick={() => { setIsGuidedWriting(false); setIsWriting(true); setSelectedArticleId(null); setIsAdminPortal(false); setIsDashboard(false); setEditingArticle(null); }}
-                className="px-4 py-2 bg-[#fcdcb6] hover:bg-[#f8c992] text-[#3d2517] rounded-full text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.12em] font-bold transition-all active:scale-95 flex items-center gap-1.5 shadow-sm"
-              >
-                <PlusCircle className="w-3.5 h-3.5" />
-                <span>Compose</span>
-              </button>
-            )}
+            {/* Compose Action */}
+            <button
+              onClick={() => {
+                if (!currentUser) {
+                  setIsAuthOpen(true);
+                } else {
+                  setIsGuidedWriting(false);
+                  setIsWriting(true);
+                  setSelectedArticleId(null);
+                  setIsAdminPortal(false);
+                  setIsDashboard(false);
+                  setEditingArticle(null);
+                }
+              }}
+              className="px-3.5 py-1.5 bg-[#fcdcb6] hover:bg-[#f8c992] text-[#3d2517] rounded-full text-[10.5px] sm:text-[11px] font-platform-sans uppercase tracking-[0.12em] font-bold transition-all active:scale-95 flex items-center gap-1.5 shadow-sm cursor-pointer"
+            >
+              <PlusCircle className="w-3.5 h-3.5" />
+              <span>Compose</span>
+            </button>
 
-            {/* Moderator Desk (Role check) */}
+            {/* Moderator Desk */}
             {currentUser && currentUser.role === 'admin' && (
               <button
                 onClick={() => { setIsAdminPortal(true); setIsWriting(false); setIsGuidedWriting(false); setSelectedArticleId(null); setIsDashboard(false); }}
-                className="px-4 py-2 bg-[#fcdcb6] hover:bg-[#f8c992] text-[#3d2517] rounded-full text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.12em] font-bold flex items-center gap-1.5 shadow-sm"
+                className={`px-3.5 py-1.5 rounded-full text-[10.5px] sm:text-[11px] font-platform-sans uppercase tracking-[0.12em] font-bold flex items-center gap-1.5 shadow-sm cursor-pointer ${
+                  isAdminPortal ? 'bg-[#fcdcb6] text-[#3d2517]' : 'bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/30'
+                }`}
               >
-                <BookOpenCheck className="w-3.5 h-3.5 text-[#3d2517]" />
-                <span>Moderator Board</span>
+                <BookOpenCheck className="w-3.5 h-3.5" />
+                <span>Review Desk</span>
               </button>
             )}
 
             {/* Session Management */}
             {currentUser ? (
-              <div className="flex items-center gap-1.5 sm:gap-3 border-l border-white/20 pl-2 sm:pl-4">
+              <div className="flex items-center gap-1.5 sm:gap-3 border-l border-white/20 pl-2 sm:pl-3">
                 <div className="flex flex-col text-right select-none">
-                  <span className="text-[10.5px] font-bold text-stone-100 leading-tight">{currentUser.displayName}</span>
-                  <span className="text-[9px] text-stone-300 line-clamp-1 max-w-[130px] leading-tight mt-0.5">{currentUser.school}</span>
+                  <span className="text-[10.5px] font-bold text-stone-100 leading-tight font-platform-sans">{currentUser.displayName}</span>
+                  <span className="text-[9px] text-stone-300 line-clamp-1 max-w-[120px] leading-tight mt-0.5 font-platform-sans">{currentUser.school}</span>
                   
                   {currentUser.role === 'student' ? (
                     (() => {
                       const { publishedCount, stampsCount } = getStudentStats(currentUser.uid, currentUser.role, articles);
                       return (
-                        <div className="flex items-center justify-end gap-1.5 mt-1">
-                          {/* Mini stats counters */}
+                        <div className="flex items-center justify-end gap-1.5 mt-0.5">
                           <div className="flex items-center gap-1 border border-white/20 bg-black/20 p-0.5 rounded-sm">
-                            <span title={`${publishedCount} Published Papers`} className="text-[8.5px] font-mono font-bold text-stone-200 px-1">
+                            <span title={`${publishedCount} Published Papers`} className="text-[8px] font-mono font-bold text-stone-200 px-1">
                               📝 {publishedCount}
                             </span>
                             <span className="w-px h-2.5 bg-white/20" />
-                            <span title={`${stampsCount} Grade Stamps Received`} className="text-[8.5px] font-mono font-bold text-[#fcdcb6] px-1">
+                            <span title={`${stampsCount} Grade Stamps Received`} className="text-[8px] font-mono font-bold text-[#fcdcb6] px-1">
                               ⭐ {stampsCount}
                             </span>
                           </div>
@@ -627,8 +736,8 @@ Begin with a clear research question that addresses an impactful issue in your l
                       );
                     })()
                   ) : (
-                    <div className="flex items-center justify-end mt-1">
-                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-sm text-[8.5px] font-mono font-extrabold uppercase border bg-amber-500/20 text-amber-200 border-amber-400/30 shadow-2xs">
+                    <div className="flex items-center justify-end mt-0.5">
+                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-sm text-[8px] font-mono font-extrabold uppercase border bg-amber-500/20 text-amber-200 border-amber-400/30">
                         🛡️ Moderator
                       </span>
                     </div>
@@ -637,8 +746,8 @@ Begin with a clear research question that addresses an impactful issue in your l
                 
                 <button
                   onClick={handleLogout}
-                  className="p-2 text-stone-300 hover:text-red-300 rounded-full hover:bg-white/10 transition-colors shrink-0"
-                  title="Log out of classroom profile"
+                  className="p-1.5 text-stone-300 hover:text-red-300 rounded-full hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
+                  title="Log out of profile"
                 >
                   <LogOut className="w-4 h-4" />
                 </button>
@@ -646,7 +755,7 @@ Begin with a clear research question that addresses an impactful issue in your l
             ) : (
               <button
                 onClick={() => setIsAuthOpen(true)}
-                className="px-5 py-2 bg-white/[0.06] hover:bg-[#fcdcb6] text-[#fcdcb6] hover:text-[#3d2517] border border-[#fcdcb6]/35 rounded-full text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.14em] font-bold transition-all active:scale-95"
+                className="px-4 py-1.5 bg-white/[0.08] hover:bg-[#fcdcb6] text-[#fcdcb6] hover:text-[#3d2517] border border-[#fcdcb6]/35 rounded-full text-[10.5px] sm:text-[11px] font-platform-sans uppercase tracking-[0.14em] font-bold transition-all active:scale-95 cursor-pointer"
               >
                 Sign In
               </button>
@@ -662,7 +771,7 @@ Begin with a clear research question that addresses an impactful issue in your l
               currentUser={currentUser}
               selectedArticleId={selectedArticleId}
               finishReadingTrigger={finishReadingTrigger}
-              onExploreLibrary={() => scrollToLibrary()}
+              onExploreLibrary={() => navigateTo('explore')}
             />
             <button
               onClick={() => setIsMenuOpen(true)}
@@ -697,12 +806,12 @@ Begin with a clear research question that addresses an impactful issue in your l
                 transition={{ type: 'spring', damping: 25, stiffness: 220 }}
                 className="fixed top-0 right-0 bottom-0 w-[290px] max-w-[85vw] bg-[#3a2215] border-l border-[#fcdcb6]/30 shadow-2xl z-50 p-5 flex flex-col justify-between md:hidden overflow-y-auto text-[#fdfcf0]"
               >
-                <div className="space-y-5">
+                <div className="space-y-4">
                   {/* Drawer Header */}
                   <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
                     <div className="flex items-center gap-2">
                       <img src={scholarHatLogo} alt="impactED Logo" className="w-7 h-7 rounded-full border border-[#fcdcb6]/40 object-cover" />
-                      <span className="font-display font-bold italic text-lg text-[#fcdcb6]">impactED Menu</span>
+                      <span className="font-platform-serif font-bold italic text-lg text-[#fcdcb6]">impactED</span>
                     </div>
                     <button
                       onClick={() => setIsMenuOpen(false)}
@@ -721,8 +830,8 @@ Begin with a clear research question that addresses an impactful issue in your l
                           {currentUser.displayName.charAt(0).toUpperCase()}
                         </div>
                         <div className="flex flex-col min-w-0">
-                          <span className="font-bold text-sm text-stone-100 truncate">{currentUser.displayName}</span>
-                          <span className="text-[11px] text-stone-300 truncate">{currentUser.school}</span>
+                          <span className="font-platform-serif font-bold text-sm text-stone-100 truncate">{currentUser.displayName}</span>
+                          <span className="text-[11px] text-stone-300 truncate font-platform-sans">{currentUser.school}</span>
                         </div>
                       </div>
 
@@ -746,10 +855,10 @@ Begin with a clear research question that addresses an impactful issue in your l
                     </div>
                   ) : (
                     <div className="bg-white/5 rounded-xl p-3.5 border border-white/10 space-y-2 text-center">
-                      <p className="text-xs text-stone-300 font-medium">Welcome to impactED Journal</p>
+                      <p className="text-xs text-stone-300 font-medium font-platform-sans">Join the student publication network</p>
                       <button
                         onClick={() => { setIsAuthOpen(true); setIsMenuOpen(false); }}
-                        className="w-full py-2.5 bg-[#fcdcb6] hover:bg-[#f8c992] text-[#3d2517] font-sans text-xs font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer shadow-sm active:scale-95"
+                        className="w-full py-2.5 bg-[#fcdcb6] hover:bg-[#f8c992] text-[#3d2517] font-platform-sans text-xs font-bold uppercase tracking-wider rounded-full transition-all cursor-pointer shadow-sm active:scale-95"
                       >
                         Sign In / Register
                       </button>
@@ -767,26 +876,66 @@ Begin with a clear research question that addresses an impactful issue in your l
                       currentUser={currentUser}
                       selectedArticleId={selectedArticleId}
                       finishReadingTrigger={finishReadingTrigger}
-                      onExploreLibrary={() => { setIsMenuOpen(false); scrollToLibrary(); }}
+                      onExploreLibrary={() => { setIsMenuOpen(false); navigateTo('explore'); }}
                     />
                   </div>
 
                   {/* Navigation Links List */}
-                  <div className="space-y-2 pt-1">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#fcdcb6]/60 font-semibold px-1">Menu Options</span>
+                  <div className="space-y-1.5 pt-1">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#fcdcb6]/60 font-semibold px-1">Navigation</span>
                     
                     <button
-                      onClick={() => { scrollToLibrary(); setIsMenuOpen(false); }}
-                      className="w-full text-left px-3.5 py-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-stone-100 font-sans text-xs font-semibold uppercase tracking-wider flex items-center gap-2.5 transition-colors cursor-pointer"
+                      onClick={() => navigateTo('home')}
+                      className={`w-full text-left px-3.5 py-2.5 rounded-xl font-platform-sans text-xs font-semibold uppercase tracking-wider flex items-center gap-2.5 transition-colors cursor-pointer ${
+                        pageView === 'home' && !selectedArticleId && !isWriting && !isGuidedWriting && !isAdminPortal && !isDashboard
+                          ? 'bg-[#fcdcb6] text-[#3d2517] font-bold shadow-xs'
+                          : 'bg-white/5 hover:bg-white/10 text-stone-100'
+                      }`}
                     >
                       <BookOpen className="w-4 h-4 text-[#fcdcb6]" />
-                      <span>Library Archives</span>
+                      <span>Home</span>
+                    </button>
+
+                    <button
+                      onClick={() => navigateTo('explore')}
+                      className={`w-full text-left px-3.5 py-2.5 rounded-xl font-platform-sans text-xs font-semibold uppercase tracking-wider flex items-center gap-2.5 transition-colors cursor-pointer ${
+                        pageView === 'explore' && !selectedArticleId && !isWriting && !isGuidedWriting && !isAdminPortal && !isDashboard
+                          ? 'bg-[#fcdcb6] text-[#3d2517] font-bold shadow-xs'
+                          : 'bg-white/5 hover:bg-white/10 text-stone-100'
+                      }`}
+                    >
+                      <Globe className="w-4 h-4 text-[#fcdcb6]" />
+                      <span>Explore Stories</span>
+                    </button>
+
+                    <button
+                      onClick={() => navigateTo('about')}
+                      className={`w-full text-left px-3.5 py-2.5 rounded-xl font-platform-sans text-xs font-semibold uppercase tracking-wider flex items-center gap-2.5 transition-colors cursor-pointer ${
+                        pageView === 'about' && !selectedArticleId && !isWriting && !isGuidedWriting && !isAdminPortal && !isDashboard
+                          ? 'bg-[#fcdcb6] text-[#3d2517] font-bold shadow-xs'
+                          : 'bg-white/5 hover:bg-white/10 text-stone-100'
+                      }`}
+                    >
+                      <Sparkles className="w-4 h-4 text-[#fcdcb6]" />
+                      <span>About impactED</span>
+                    </button>
+
+                    <button
+                      onClick={() => navigateTo('community')}
+                      className={`w-full text-left px-3.5 py-2.5 rounded-xl font-platform-sans text-xs font-semibold uppercase tracking-wider flex items-center gap-2.5 transition-colors cursor-pointer ${
+                        pageView === 'community' && !selectedArticleId && !isWriting && !isGuidedWriting && !isAdminPortal && !isDashboard
+                          ? 'bg-[#fcdcb6] text-[#3d2517] font-bold shadow-xs'
+                          : 'bg-white/5 hover:bg-white/10 text-stone-100'
+                      }`}
+                    >
+                      <Heart className="w-4 h-4 text-[#fcdcb6]" />
+                      <span>Our Community</span>
                     </button>
 
                     {currentUser && currentUser.role === 'student' && (
                       <button
                         onClick={() => { setIsDashboard(true); setIsWriting(false); setIsGuidedWriting(false); setSelectedArticleId(null); setIsAdminPortal(false); setIsMenuOpen(false); }}
-                        className={`w-full text-left px-3.5 py-2.5 rounded-lg font-sans text-xs font-semibold uppercase tracking-wider flex items-center gap-2.5 transition-colors cursor-pointer ${
+                        className={`w-full text-left px-3.5 py-2.5 rounded-xl font-platform-sans text-xs font-semibold uppercase tracking-wider flex items-center gap-2.5 transition-colors cursor-pointer ${
                           isDashboard ? 'bg-[#fcdcb6] text-[#3d2517] font-bold shadow-xs' : 'bg-white/5 hover:bg-white/10 text-stone-100'
                         }`}
                       >
@@ -795,20 +944,30 @@ Begin with a clear research question that addresses an impactful issue in your l
                       </button>
                     )}
 
-                    {currentUser && currentUser.role === 'student' && (
-                      <button
-                        onClick={() => { setIsGuidedWriting(false); setIsWriting(true); setSelectedArticleId(null); setIsAdminPortal(false); setIsDashboard(false); setEditingArticle(null); setIsMenuOpen(false); }}
-                        className="w-full text-left px-3.5 py-2.5 rounded-lg bg-[#fcdcb6]/20 hover:bg-[#fcdcb6]/30 text-[#fcdcb6] font-sans text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 transition-colors border border-[#fcdcb6]/30 cursor-pointer"
-                      >
-                        <PlusCircle className="w-4 h-4" />
-                        <span>Compose Paper</span>
-                      </button>
-                    )}
+                    <button
+                      onClick={() => {
+                        setIsMenuOpen(false);
+                        if (!currentUser) {
+                          setIsAuthOpen(true);
+                        } else {
+                          setIsGuidedWriting(false);
+                          setIsWriting(true);
+                          setSelectedArticleId(null);
+                          setIsAdminPortal(false);
+                          setIsDashboard(false);
+                          setEditingArticle(null);
+                        }
+                      }}
+                      className="w-full text-left px-3.5 py-2.5 rounded-xl bg-[#fcdcb6]/20 hover:bg-[#fcdcb6]/30 text-[#fcdcb6] font-platform-sans text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 transition-colors border border-[#fcdcb6]/30 cursor-pointer"
+                    >
+                      <PlusCircle className="w-4 h-4" />
+                      <span>Compose Story</span>
+                    </button>
 
                     {currentUser && currentUser.role === 'admin' && (
                       <button
                         onClick={() => { setIsAdminPortal(true); setIsWriting(false); setIsGuidedWriting(false); setSelectedArticleId(null); setIsDashboard(false); setIsMenuOpen(false); }}
-                        className="w-full text-left px-3.5 py-2.5 rounded-lg bg-[#fcdcb6] text-[#3d2517] font-sans text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 transition-colors cursor-pointer"
+                        className="w-full text-left px-3.5 py-2.5 rounded-xl bg-amber-500/20 text-amber-200 border border-amber-400/30 font-platform-sans text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 transition-colors cursor-pointer"
                       >
                         <BookOpenCheck className="w-4 h-4" />
                         <span>Moderator Board</span>
@@ -861,6 +1020,7 @@ Begin with a clear research question that addresses an impactful issue in your l
                 articles={articles}
                 currentUser={currentUser}
                 onBack={() => setSelectedArticleId(null)}
+                onSelectArticle={handleSelectArticle}
                 onReact={handleReact}
                 onOpenAuth={() => setIsAuthOpen(true)}
                 animatingReaction={animatingReaction}
@@ -962,7 +1122,95 @@ Begin with a clear research question that addresses an impactful issue in your l
               </motion.div>
             ) :
 
-            /* SCREEN 5: HOMEPAGE Feed / Discover Desk */
+            /* SCREEN 5: EXPLORE STORIES */
+            pageView === 'explore' ? (
+              <motion.div
+                key="explore"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+              >
+                <ExplorePage
+                  articles={articles}
+                  currentUser={currentUser}
+                  initialCategory={selectedCategory}
+                  onSelectArticle={handleSelectArticle}
+                  onToggleBookmark={handleToggleBookmark}
+                  onWriteStory={() => {
+                    if (!currentUser) {
+                      setIsAuthOpen(true);
+                    } else {
+                      setIsGuidedWriting(false);
+                      setIsWriting(true);
+                      setSelectedArticleId(null);
+                      setIsAdminPortal(false);
+                      setIsDashboard(false);
+                      setEditingArticle(null);
+                    }
+                  }}
+                />
+              </motion.div>
+            ) :
+
+            /* SCREEN 6: ABOUT impactED */
+            pageView === 'about' ? (
+              <motion.div
+                key="about"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+              >
+                <AboutPage
+                  onNavigateExplore={() => navigateTo('explore')}
+                  onNavigateWrite={() => {
+                    if (!currentUser) {
+                      setIsAuthOpen(true);
+                    } else {
+                      setIsGuidedWriting(false);
+                      setIsWriting(true);
+                      setSelectedArticleId(null);
+                      setIsAdminPortal(false);
+                      setIsDashboard(false);
+                      setEditingArticle(null);
+                    }
+                  }}
+                  onNavigateCommunity={() => navigateTo('community')}
+                />
+              </motion.div>
+            ) :
+
+            /* SCREEN 7: COMMUNITY */
+            pageView === 'community' ? (
+              <motion.div
+                key="community"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+              >
+                <CommunityPage
+                  articles={articles}
+                  onSelectArticle={handleSelectArticle}
+                  onNavigateWrite={() => {
+                    if (!currentUser) {
+                      setIsAuthOpen(true);
+                    } else {
+                      setIsGuidedWriting(false);
+                      setIsWriting(true);
+                      setSelectedArticleId(null);
+                      setIsAdminPortal(false);
+                      setIsDashboard(false);
+                      setEditingArticle(null);
+                    }
+                  }}
+                  onNavigateAbout={() => navigateTo('about')}
+                />
+              </motion.div>
+            ) :
+
+            /* SCREEN 8: HOMEPAGE Feed / Discover Desk */
             (
               <HomePage
                 articles={articles}
@@ -1001,8 +1249,24 @@ Begin with a clear research question that addresses an impactful issue in your l
 
       {!loading && (
         <EditorialFooter
-          onSelectCategory={(cat) => scrollToLibrary(cat)}
-          onScrollToFeed={() => scrollToLibrary()}
+          onSelectCategory={(cat) => navigateTo('explore', cat)}
+          onScrollToFeed={() => navigateTo('explore')}
+          onNavigateHome={() => navigateTo('home')}
+          onNavigateExplore={() => navigateTo('explore')}
+          onNavigateAbout={() => navigateTo('about')}
+          onNavigateCommunity={() => navigateTo('community')}
+          onNavigateWrite={() => {
+            if (!currentUser) {
+              setIsAuthOpen(true);
+            } else {
+              setIsGuidedWriting(false);
+              setIsWriting(true);
+              setSelectedArticleId(null);
+              setIsAdminPortal(false);
+              setIsDashboard(false);
+              setEditingArticle(null);
+            }
+          }}
           loading={loading}
         />
       )}
