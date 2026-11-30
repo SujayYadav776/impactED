@@ -24,6 +24,7 @@ const teamList: TeamMember[] = [
     bio: 'Diya Khadka is a recent high school graduate dedicated to exploring how research and policy can transform education in Nepal.',
     initials: 'DK',
     email: 'khadkadiya1111@gmail.com',
+    image: '/Diya.webp',
   },
   {
     uid: 'team-bhanu',
@@ -32,6 +33,7 @@ const teamList: TeamMember[] = [
     bio: 'Bhanu Banjade is a recent high school graduate dedicated to exploring the intersections of philosophy, education, and computer science through research and global collaboration.',
     initials: 'BB',
     email: 'bhanubhaktabanjade@gmail.com',
+    image: '/Bhanu.webp',
   },
   {
     uid: 'team-pratham',
@@ -40,6 +42,25 @@ const teamList: TeamMember[] = [
     bio: 'Baibhav Shrestha is an undergraduate student and a web developer building digital platforms and exploring emerging technologies to solve real-world problems.',
     initials: 'BS',
     email: 'baibhavstha77@gmail.com',
+    image: '/Baibhav.webp',
+  },
+  {
+    uid: 'team-sujay',
+    displayName: 'Sujay Yadav',
+    role: 'Developer',
+    bio: '',
+    initials: 'SY',
+    email: '',
+    image: '/Sujay.webp',
+  },
+  {
+    uid: 'team-pratham',
+    displayName: 'Pratham',
+    role: 'Content & Media Lead',
+    bio: '',
+    initials: 'P',
+    email: '',
+    image: '/Pratham.webp',
   },
 ];
 
@@ -51,7 +72,7 @@ const cardTones = [
 
 export default function HangingTeamCards({ adminProfiles: _adminProfiles }: HangingTeamCardsProps) {
   return (
-    <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 py-8 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 py-8 sm:grid-cols-2 lg:grid-cols-6 [&>*:nth-child(1)]:lg:col-span-2 [&>*:nth-child(2)]:lg:col-span-2 [&>*:nth-child(3)]:lg:col-span-2 [&>*:nth-child(4)]:lg:col-span-2 [&>*:nth-child(5)]:lg:col-span-2 [&>*:nth-child(4)]:lg:col-start-2 [&>*:nth-child(5)]:lg:col-start-4">
       {teamList.map((member, index) => (
         <motion.article
           key={member.uid}
@@ -70,7 +91,7 @@ export default function HangingTeamCards({ adminProfiles: _adminProfiles }: Hang
               <img
                 src={member.image}
                 alt={member.displayName}
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                className="absolute inset-0 h-full w-full object-cover scale-105 transition-transform duration-700 group-hover:scale-110"
               />
             ) : (
               <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
@@ -87,27 +108,17 @@ export default function HangingTeamCards({ adminProfiles: _adminProfiles }: Hang
           </div>
 
           <div className="flex flex-1 flex-col p-5 sm:p-6">
-            <p className="font-platform-sans mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#a03818] dark:text-[#f1a184]">
+            <p className="font-platform-sans mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#a03818] dark:text-[#f1a184]">
               {member.role}
             </p>
-            <h3 className="font-platform-serif text-2xl font-semibold leading-tight tracking-tight text-[#2b241c] dark:text-[#f4ede2]">
+            <h3 className="font-platform-serif text-3xl font-semibold leading-tight tracking-tight text-[#2b241c] dark:text-[#f4ede2]">
               {member.displayName}
             </h3>
-            <p className="font-platform-sans mt-1 break-all text-[10px] text-[#8b7b68] dark:text-[#b6a894]">
-              {member.email}
-            </p>
             <p className="font-platform-sans mt-3 text-sm leading-relaxed text-[#716659] dark:text-[#c7bbaa]">
               {member.bio}
             </p>
 
-            <div className="mt-auto flex items-center justify-between gap-3 pt-6">
-              <span className="font-platform-sans text-[9px] font-bold uppercase tracking-[0.14em] text-[#8b7b68] dark:text-[#b6a894]">
-                impactED editorial team
-              </span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e1d8c6] text-[#a03818] transition-all group-hover:border-[#c1502e] group-hover:bg-[#c1502e] group-hover:text-white dark:border-[#3b332b] dark:text-[#f1a184] dark:group-hover:border-[#e57554] dark:group-hover:bg-[#e57554] dark:group-hover:text-[#211d18]" aria-hidden="true">
-                <ArrowUpRight className="h-4 w-4" />
-              </span>
-            </div>
+            <div className="mt-auto pt-6" />
           </div>
         </motion.article>
       ))}

@@ -736,75 +736,75 @@ export default function AdminPanel({ currentUser, onRefreshFeed, siteStats }: Ad
   const moderatedArticles = articles.filter(a => a.status === 'Published' || a.status === 'Rejected' || a.status === 'Revision Requested');
 
   return (
-    <div className="bg-white border border-stone-200 rounded-2xl shadow-xl p-6 sm:p-8 max-w-6xl mx-auto">
+    <div className="bg-[#faf7f2] dark:bg-[#1c1814] border border-[#e1d8c6] dark:border-[#3b332b] rounded-3xl shadow-sm p-6 sm:p-8 max-w-6xl mx-auto text-[#2b241c] dark:text-[#f4ede2] font-platform-sans">
       
       {/* Admin Panel Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-stone-100 pb-5 mb-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-[#e1d8c6] dark:border-[#3b332b] pb-5 mb-6">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 bg-emerald-700 text-white rounded text-[10px] font-bold uppercase tracking-wider">
-              Staff Portal
+            <span className="px-2.5 py-0.5 bg-[#fceee9] dark:bg-[#49291e] text-[#a03818] dark:text-[#f1a184] rounded-full text-[10px] font-bold uppercase tracking-wider">
+              Editorial Board
             </span>
-            <h2 className="font-display font-bold text-xl text-stone-900">
+            <h2 className="font-platform-serif font-medium text-2xl text-[#2b241c] dark:text-[#f4ede2]">
               impactED Moderation Desk
             </h2>
           </div>
-          <p className="text-xs text-stone-500 mt-1">
-            Review submissions, manage flagged comments, and monitor academic publishing metrics.
+          <p className="text-xs text-[#716659] dark:text-[#c7bbaa] mt-1 font-platform-sans">
+            Review incoming student drafts, moderate community discussions, and monitor publishing metrics.
           </p>
         </div>
         
-        <div className="text-right text-xs bg-stone-50 p-2.5 rounded-lg border border-stone-100">
-          <span className="text-stone-500 font-sans block">Moderator on Duty:</span>
-          <span className="font-semibold text-stone-800">{currentUser.displayName}</span>
+        <div className="text-right text-xs bg-white dark:bg-[#211d18] p-2.5 rounded-xl border border-[#e1d8c6] dark:border-[#3b332b]">
+          <span className="text-[#8b7b68] dark:text-[#b6a894] font-platform-sans block text-[10px] uppercase font-bold tracking-wider">Editor on Duty:</span>
+          <span className="font-semibold text-[#2b241c] dark:text-[#f4ede2]">{currentUser.displayName}</span>
         </div>
       </div>
 
       {/* Admin Subtabs */}
-      <div className="flex border-b border-stone-100 gap-2 mb-6 overflow-x-auto select-none scrollbar-none">
+      <div className="flex border-b border-[#e1d8c6] dark:border-[#3b332b] gap-2 mb-6 overflow-x-auto select-none scrollbar-none pb-px">
         <button
           onClick={() => { setActiveTab('dashboard'); setSelectedArticle(null); }}
-          className={`px-4 py-2 text-xs font-semibold rounded-t-lg border-b-2 transition-all whitespace-nowrap ${activeTab === 'dashboard' ? 'border-emerald-700 text-emerald-700 bg-emerald-500/5' : 'border-transparent text-stone-500 hover:text-stone-800'} flex items-center gap-1.5`}
+          className={`px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-t-xl border-b-2 transition-all whitespace-nowrap ${activeTab === 'dashboard' ? 'border-[#a03818] text-[#a03818] dark:border-[#f1a184] dark:text-[#f1a184] bg-white/60 dark:bg-[#211d18]' : 'border-transparent text-[#716659] dark:text-[#c7bbaa] hover:text-[#2b241c] dark:hover:text-[#f4ede2]'} flex items-center gap-1.5 cursor-pointer`}
         >
-          <BarChart2 className="w-3.5 h-3.5 text-emerald-700" />
+          <BarChart2 className="w-3.5 h-3.5" />
           <span>Dashboard Overview</span>
         </button>
 
         <button
           onClick={() => { setActiveTab('submissions'); setSelectedArticle(null); }}
-          className={`px-4 py-2 text-xs font-semibold rounded-t-lg border-b-2 transition-all whitespace-nowrap ${activeTab === 'submissions' ? 'border-emerald-700 text-emerald-700 bg-emerald-500/5' : 'border-transparent text-stone-500 hover:text-stone-800'}`}
+          className={`px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-t-xl border-b-2 transition-all whitespace-nowrap ${activeTab === 'submissions' ? 'border-[#a03818] text-[#a03818] dark:border-[#f1a184] dark:text-[#f1a184] bg-white/60 dark:bg-[#211d18]' : 'border-transparent text-[#716659] dark:text-[#c7bbaa] hover:text-[#2b241c] dark:hover:text-[#f4ede2]'} cursor-pointer`}
         >
-          Review Submissions ({pendingArticles.length})
+          Review Queue ({pendingArticles.length})
         </button>
 
         <button
           onClick={() => setActiveTab('comments')}
-          className={`px-4 py-2 text-xs font-semibold rounded-t-lg border-b-2 transition-all whitespace-nowrap ${activeTab === 'comments' ? 'border-emerald-700 text-emerald-700 bg-emerald-500/5' : 'border-transparent text-stone-500 hover:text-stone-800'}`}
+          className={`px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-t-xl border-b-2 transition-all whitespace-nowrap ${activeTab === 'comments' ? 'border-[#a03818] text-[#a03818] dark:border-[#f1a184] dark:text-[#f1a184] bg-white/60 dark:bg-[#211d18]' : 'border-transparent text-[#716659] dark:text-[#c7bbaa] hover:text-[#2b241c] dark:hover:text-[#f4ede2]'} cursor-pointer`}
         >
           Comment Reports ({reportedComments.length})
         </button>
 
         <button
           onClick={() => { setActiveTab('published'); setSelectedArticle(null); }}
-          className={`px-4 py-2 text-xs font-semibold rounded-t-lg border-b-2 transition-all whitespace-nowrap ${activeTab === 'published' ? 'border-emerald-700 text-emerald-700 bg-emerald-500/5' : 'border-transparent text-stone-500 hover:text-stone-800'} flex items-center gap-1.5`}
+          className={`px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-t-xl border-b-2 transition-all whitespace-nowrap ${activeTab === 'published' ? 'border-[#a03818] text-[#a03818] dark:border-[#f1a184] dark:text-[#f1a184] bg-white/60 dark:bg-[#211d18]' : 'border-transparent text-[#716659] dark:text-[#c7bbaa] hover:text-[#2b241c] dark:hover:text-[#f4ede2]'} flex items-center gap-1.5 cursor-pointer`}
         >
-          <FileText className="w-3.5 h-3.5 text-emerald-700" />
-          <span>Published Works ({articles.filter(a => a.status === 'Published').length})</span>
+          <FileText className="w-3.5 h-3.5" />
+          <span>Published Archive ({articles.filter(a => a.status === 'Published').length})</span>
         </button>
 
         <button
           onClick={() => { setActiveTab('direct-submit'); setSelectedArticle(null); }}
-          className={`px-4 py-2 text-xs font-semibold rounded-t-lg border-b-2 transition-all whitespace-nowrap ${activeTab === 'direct-submit' ? 'border-emerald-700 text-emerald-700 bg-emerald-500/5' : 'border-transparent text-stone-500 hover:text-stone-800'} flex items-center gap-1.5`}
+          className={`px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-t-xl border-b-2 transition-all whitespace-nowrap ${activeTab === 'direct-submit' ? 'border-[#a03818] text-[#a03818] dark:border-[#f1a184] dark:text-[#f1a184] bg-white/60 dark:bg-[#211d18]' : 'border-transparent text-[#716659] dark:text-[#c7bbaa] hover:text-[#2b241c] dark:hover:text-[#f4ede2]'} flex items-center gap-1.5 cursor-pointer`}
         >
-          <PlusCircle className="w-3.5 h-3.5 text-emerald-700" />
+          <PlusCircle className="w-3.5 h-3.5" />
           <span>Direct Submission</span>
         </button>
 
         <button
           onClick={() => { setActiveTab('audit'); setSelectedArticle(null); }}
-          className={`px-4 py-2 text-xs font-semibold rounded-t-lg border-b-2 transition-all whitespace-nowrap ${activeTab === 'audit' ? 'border-emerald-700 text-emerald-700 bg-emerald-500/5' : 'border-transparent text-stone-500 hover:text-stone-800'} flex items-center gap-1.5`}
+          className={`px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-t-xl border-b-2 transition-all whitespace-nowrap ${activeTab === 'audit' ? 'border-[#a03818] text-[#a03818] dark:border-[#f1a184] dark:text-[#f1a184] bg-white/60 dark:bg-[#211d18]' : 'border-transparent text-[#716659] dark:text-[#c7bbaa] hover:text-[#2b241c] dark:hover:text-[#f4ede2]'} flex items-center gap-1.5 cursor-pointer`}
         >
-          <History className="w-3.5 h-3.5 text-emerald-700" />
+          <History className="w-3.5 h-3.5" />
           <span>Audit Logs ({auditLogs.length})</span>
         </button>
       </div>

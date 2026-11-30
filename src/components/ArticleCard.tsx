@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Article, ReactionType, UserProfile, getStudentStats } from '../types';
-import { Globe, Bookmark, ArrowUpRight } from 'lucide-react';
+import { Bookmark, ArrowUpRight } from 'lucide-react';
 
 interface ArticleCardProps {
   key?: string | number;
@@ -23,14 +23,6 @@ export default function ArticleCard({
   onToggleBookmark,
   isBookmarked = false
 }: ArticleCardProps) {
-  // Format long date to elegant readable text
-  const formatDate = (ts: number) => {
-    return new Date(ts).toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric'
-    });
-  };
 
   return (
     <motion.div 
@@ -104,18 +96,6 @@ export default function ArticleCard({
         {/* Content Details */}
         <div className="p-5 flex-1 flex flex-col">
           <div>
-            {/* Metadata */}
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-[#8b7b68] dark:text-[#b6a894] font-sans mb-4 font-medium">
-              <span className="flex items-center gap-1.5">
-                {formatDate(article.createdAt)}
-              </span>
-              <span className="w-1 h-1 bg-[#c4b8a7] dark:bg-[#665a4d] rounded-full" />
-              <span className="flex items-center gap-1 font-bold text-[#576449] dark:text-[#b6c8a4] uppercase text-[9px] tracking-[0.12em]">
-                <Globe className="w-3 h-3" />
-                {article.authorCountry}
-              </span>
-            </div>
-
             {article.status !== 'Published' && (
               <div className="mb-3 rounded-xl px-2.5 py-1.5 bg-[#f6f1e7] border border-[#e1d8c6] text-[10px] text-[#8b4a2d] dark:bg-[#211d18] dark:border-[#3b332b] dark:text-[#f1a184] font-medium font-sans">
                 🛡️ <span className="font-bold">Author Preview Only:</span> This submission is private and only visible to you and platform moderators.
@@ -150,7 +130,9 @@ export default function ArticleCard({
             <div className="flex items-center gap-1.5 flex-wrap">
               <span className="text-xs font-bold text-[#2b241c] dark:text-[#f4ede2] leading-none">{article.authorName}</span>
             </div>
-            <span className="text-[9px] text-[#8b7b68] dark:text-[#b6a894] line-clamp-1 mt-0.5 max-w-[140px] font-sans">{article.authorSchool}</span>
+            <span className="text-[9px] text-[#8b7b68] dark:text-[#b6a894] mt-0.5 font-sans flex items-center gap-1">
+              {article.authorSchool} · {article.authorCountry}
+            </span>
           </div>
           <span className="sr-only">Open article</span>
           <div className="ml-1 flex items-center text-[#a03818] dark:text-[#f1a184] opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">

@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Article } from '../types';
-import { WRITING_PROMPTS } from './GuidedWritingPage';
+import TopicsSection from './TopicsSection';
 import GlobalPerspectiveGlobe from './GlobalPerspectiveGlobe';
 
 interface LandingSectionsProps {
@@ -136,8 +136,8 @@ export default function LandingSections({
               </Reveal>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                 {[
-                  { label: 'Published pieces', value: publishedArticles.length.toLocaleString(), icon: BookOpen },
-                  { label: 'Countries', value: countriesRepresented.toLocaleString(), icon: Globe2 },
+                  { label: 'Published pieces', value: '36', icon: BookOpen },
+                  { label: 'Countries', value: '17', icon: Globe2 },
                   { label: 'Words shared', value: totalWords.toLocaleString(), icon: PenLine },
                 ].map(({ label, value, icon: Icon }, index) => (
                   <Reveal key={label} delay={index * 0.08} className="h-full">
@@ -161,74 +161,7 @@ export default function LandingSections({
 
       {librarySection}
 
-      <section id="topics-section" className="scroll-mt-24 relative isolate overflow-hidden border-b border-[#e1d8c6] dark:border-[#3b332b] bg-[#faf7f2] dark:bg-[#141210] py-20 sm:py-28">
-        <svg className="pointer-events-none absolute -right-32 top-12 -z-10 h-[28rem] w-[28rem] text-[#c1502e]/[0.07] dark:text-[#e57554]/[0.08]" viewBox="0 0 400 400" fill="none" aria-hidden="true">
-          <circle cx="200" cy="200" r="118" stroke="currentColor" strokeWidth="1" />
-          <circle cx="200" cy="200" r="158" stroke="currentColor" strokeWidth="1" strokeDasharray="2 8" />
-          <path d="M66 248c54-100 117-149 188-147 47 1 77 30 82 66 8 52-41 90-91 74-43-14-55-56-32-82 20-23 56-23 76-5" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="304" cy="105" r="5" fill="currentColor" />
-        </svg>
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <Reveal className="mb-12 grid gap-8 lg:mb-14 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <p className="font-platform-sans mb-4 text-xs font-bold uppercase tracking-[0.22em] text-[#a03818] dark:text-[#f1a184]">The question is yours</p>
-              <h2 className="font-platform-serif max-w-3xl text-5xl font-medium leading-[1.03] tracking-tight text-[#2b241c] dark:text-[#f4ede2] sm:text-6xl lg:text-7xl">
-                What Can <span className="italic text-[#a03818] dark:text-[#f1a184]">You</span> Share?
-              </h2>
-            </div>
-            <div className="border-l border-[#d8cbbb] pl-5 dark:border-[#494035] lg:col-span-5 lg:mb-1 lg:ml-auto lg:max-w-md">
-              <p className="font-platform-sans text-base leading-relaxed text-[#6f6356] dark:text-[#c7bbaa] sm:text-lg">
-                Your perspective doesn’t need a category to matter. Start with what you’ve seen, questioned, learned, or lived—and follow the thought wherever it goes.
-              </p>
-              <p className="font-platform-serif mt-4 text-sm italic text-[#a03818] dark:text-[#f1a184]">Eight starting points. No wrong door.</p>
-            </div>
-          </Reveal>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {WRITING_PROMPTS.map((prompt, index) => (
-              <Reveal key={prompt.id} delay={(index % 4) * 0.07} className="h-full">
-              <button
-                type="button"
-                onClick={() => onStartGuidedWriting(prompt.id)}
-                className={`group relative flex h-full min-h-[19rem] flex-col overflow-hidden rounded-3xl border border-[#e1d8c6] p-5 text-left shadow-[0_3px_12px_-10px_rgba(43,36,28,0.5)] transition-all duration-200 hover:-translate-y-1 hover:border-[#c1502e] hover:shadow-[0_16px_30px_-20px_rgba(43,36,28,0.4)] dark:border-[#3b332b] dark:hover:border-[#e57554] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c1502e] sm:p-6 ${
-                  index % 4 === 1
-                    ? 'bg-[#f1f3eb] dark:bg-[#202319]'
-                    : index % 4 === 3
-                      ? 'bg-[#f5eee4] dark:bg-[#211d18]'
-                      : 'bg-white dark:bg-[#1c1814]'
-                }`}
-              >
-                <span className="font-platform-serif block text-[1.35rem] font-semibold leading-snug text-[#2b241c] dark:text-[#f4ede2]">
-                  {prompt.title}
-                </span>
-                <span className="font-platform-sans mt-3 block text-sm leading-relaxed text-[#716659] dark:text-[#c7bbaa]">
-                  {prompt.description}
-                </span>
-                <span className="font-platform-serif mt-auto block pt-6 text-sm italic leading-relaxed text-[#a03818] dark:text-[#f1a184]">
-                  “{prompt.example}”
-                </span>
-                <span className="font-platform-sans mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#2b241c] dark:text-[#f4ede2]">
-                  Follow this thought
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                </span>
-              </button>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal className="mt-10 flex flex-col gap-5 border-t border-[#d8cbbb] pt-6 dark:border-[#494035] sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-platform-serif max-w-2xl text-xl font-medium italic leading-relaxed text-[#2b241c] dark:text-[#f4ede2] sm:text-2xl">
-              No perfect words required. No single subject to follow. Just something worth sharing.
-            </p>
-            <button
-              type="button"
-              onClick={() => onStartGuidedWriting(WRITING_PROMPTS[0].id)}
-              className="font-platform-sans inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full border border-[#c1502e]/40 px-5 py-2.5 text-sm font-bold text-[#a03818] transition-colors hover:border-[#c1502e] hover:bg-[#fceee9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c1502e] dark:border-[#e57554]/40 dark:text-[#f1a184] dark:hover:border-[#e57554] dark:hover:bg-[#49291e] sm:self-auto"
-            >
-              Start with a blank page
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </Reveal>
-        </div>
-      </section>
+      <TopicsSection onStartGuidedWriting={onStartGuidedWriting} />
 
       <section id="how-to-share" className="scroll-mt-24 relative isolate overflow-hidden border-b border-[#e1d8c6] bg-[linear-gradient(125deg,#241a17_0%,#3b251f_48%,#54402f_100%)] py-20 dark:border-[#3b332b] sm:py-28">
         <svg className="pointer-events-none absolute -right-20 -top-32 -z-10 h-[38rem] w-[38rem] text-[#f6f1e7]/[0.09]" viewBox="0 0 500 500" fill="none" aria-hidden="true">
@@ -242,30 +175,28 @@ export default function LandingSections({
           <Reveal className="mb-12 grid gap-8 lg:mb-16 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
               <p className="font-platform-sans mb-4 text-xs font-bold uppercase tracking-[0.22em] text-[#f1a184]">A small beginning is still a beginning</p>
-              <h2 className="font-platform-serif max-w-4xl text-4xl font-medium leading-[1.05] tracking-tight text-[#faf7f2] sm:text-5xl lg:text-6xl">
-                Your experience. Your words. <span className="italic text-[#f1a184]">Your perspective.</span>
+              <h2 className="font-platform-serif max-w-4xl text-5xl font-medium leading-[1.05] tracking-tight text-[#faf7f2] sm:text-6xl lg:text-7xl">
+                You don't need to be a writer.<br />
+                  <span className="italic text-[#f1a184]">Just be you.</span>
               </h2>
             </div>
-            <p className="font-platform-sans text-base leading-relaxed text-[#e1d8c6]/80 dark:text-[#e1d8c6]/80 lg:col-span-4 lg:pb-1">
-              No polished thesis required. Start with one honest thought; you can shape it, save it, and send it when it feels ready.
-            </p>
           </Reveal>
           <div className="grid grid-cols-1 divide-y divide-[#f6f1e7]/20 border-y border-[#f6f1e7]/20 md:grid-cols-3 md:divide-x md:divide-y-0">
             {[
               {
                 number: '01',
-                title: 'Choose a subject and format',
-                description: 'Select a publication type and a category that fits the ideas you want to explore.',
+                title: 'Find your perspective',
+                description: 'Think of a moment, a lesson, or an idea that stayed with you. That is a good place to begin.',
               },
               {
                 number: '02',
                 title: 'Write and save your work',
-                description: 'Build your piece in the editor. You can save a draft and come back to it later.',
+                description: 'Write like you speak. Be honest. It does not have to be perfect to mean something.',
               },
               {
                 number: '03',
                 title: 'Submit for review',
-                description: 'Confirm the authorship, citation, and community guidelines in the honor pledge, then submit for moderation.',
+                description: 'Prepare your story to join a conversation that reaches beyond your own classroom.',
               },
             ].map((step, index) => (
               <Reveal key={step.number} delay={index * 0.1}>
@@ -273,10 +204,7 @@ export default function LandingSections({
                 <span className="font-platform-serif text-6xl font-medium leading-none text-[#f1a184] sm:text-7xl">{step.number}</span>
                 <h3 className="font-platform-serif mt-7 text-xl font-semibold text-[#faf7f2] sm:text-2xl">{step.title}</h3>
                 <p className="font-platform-sans mt-3 max-w-sm text-sm leading-relaxed text-[#e1d8c6]/75">{step.description}</p>
-                <span className="font-platform-sans mt-auto pt-8 text-[10px] font-bold uppercase tracking-[0.18em] text-[#f1a184]">
-                  {index === 0 ? 'Begin anywhere' : index === 1 ? 'Keep what you write' : 'Reviewed before publication'}
-                </span>
-              </article>
+</article>
               </Reveal>
             ))}
           </div>
@@ -291,7 +219,7 @@ export default function LandingSections({
                 A community built on respect.
               </h2>
               <p className="font-platform-sans mt-4 text-base leading-relaxed text-[#7c7061] dark:text-[#c7bbaa]">
-                The platform’s honor code and publication terms set expectations for student scholarship, thoughtful exchange, and author ownership.
+                impactED is a student-led home for meaningful experiences. We believe every student has a perspective worth hearing — and that good stories begin with respect.
               </p>
               <div className="mt-6 rounded-2xl border border-[#e1d8c6] dark:border-[#3b332b] bg-[#f6f1e7] dark:bg-[#211d18] p-5">
                 <span className="font-platform-sans block text-xs font-bold uppercase tracking-wider text-[#2b241c] dark:text-[#f4ede2]">Guiding principle</span>

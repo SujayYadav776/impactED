@@ -420,7 +420,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
         </button>
 
         {/* LEFT COLUMN: AUTH FORM */}
-        <div className="w-full md:w-[46%] p-6 sm:p-10 lg:p-12 flex flex-col justify-between z-10 bg-white font-productsans">
+        <div className="w-full md:w-[46%] p-6 sm:p-10 lg:p-12 flex flex-col justify-between z-10 bg-white font-platform-sans">
           
           {/* Header Brand */}
           <div className="flex items-center gap-2 mb-8 md:mb-12">
@@ -430,26 +430,26 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
               className="w-7 h-7 object-cover rounded-full"
               referrerPolicy="no-referrer"
             />
-            <span className="font-display font-bold text-lg italic tracking-tight text-stone-900">impactED</span>
+            <span className="font-platform-serif font-bold text-lg italic tracking-tight text-stone-900">impactED</span>
           </div>
 
           <div>
             {/* Top Logo and Titles */}
             <div className="mb-6">
               <div className="w-12 h-12 bg-[#3d2517] rounded-2xl flex items-center justify-center shadow-md mb-4">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-emerald-200">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-[#fcdcb6]">
                   <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
                   <path d="M2 17C2 17 6 21 12 21C18 21 22 17 22 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   <path d="M22 7V14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </div>
-              <h3 className="font-productsans font-bold text-2xl text-stone-900 tracking-tight">
-                {isLogin ? 'Welcome Back' : 'Get Started'}
+              <h3 className="font-platform-serif font-medium text-3xl text-stone-900 tracking-tight">
+                {isLogin ? 'Welcome Back' : 'Join the Conversation'}
               </h3>
-              <p className="text-stone-400 text-xs mt-1.5 font-productsans">
+              <p className="text-[#716659] text-xs mt-1.5 font-platform-sans">
                 {isLogin 
-                  ? 'Welcome back to impactED - Let\'s access your dashboard'
-                  : 'Welcome to impactED - Let\'s create your account'}
+                  ? 'Sign in to access your student portfolio and drafts'
+                  : 'Create a student profile to write, bookmark, and review'}
               </p>
             </div>
 
@@ -686,9 +686,9 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full mt-2 py-3 bg-[#523624] hover:bg-[#3d2517] text-white font-bold rounded-xl text-xs transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-md shadow-emerald-950/10 font-productsans cursor-pointer"
+                className="w-full mt-2 py-3 bg-[#a03818] hover:bg-[#852c11] text-white font-bold rounded-xl text-xs transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-md shadow-[#3d2517]/10 font-platform-sans cursor-pointer"
               >
-                <span>{isLogin ? 'Sign in' : 'Sign up'}</span>
+                <span>{isLogin ? 'Sign In to Studio' : 'Create Account'}</span>
                 {loading ? (
                   <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                 ) : (
@@ -697,7 +697,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
               </button>
 
               {/* Toggle Link */}
-              <p className="text-center text-xs text-stone-400 mt-4 font-productsans">
+              <p className="text-center text-xs text-[#716659] mt-4 font-platform-sans">
                 {isLogin ? "Don't have an account? " : "Already have an account? "}
                 <button
                   type="button"
@@ -705,7 +705,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
                     setIsLogin(!isLogin);
                     setErrorMsg(null);
                   }}
-                  className="text-[#523624] hover:underline font-bold font-productsans cursor-pointer"
+                  className="text-[#a03818] hover:underline font-bold font-platform-sans cursor-pointer"
                 >
                   {isLogin ? 'Sign up' : 'Log in'}
                 </button>

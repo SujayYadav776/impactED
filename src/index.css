@@ -149,17 +149,17 @@ body.dark,
   background: #191613;
 }
 ::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
+  background: #c1502e;
   border-radius: 4px;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #3b332b;
+  background: #e57554;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #a1a1a1;
+  background: #a03818;
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #52473c;
+  background: #f1a184;
 }
 
 /* Grade Stamp Effect */
